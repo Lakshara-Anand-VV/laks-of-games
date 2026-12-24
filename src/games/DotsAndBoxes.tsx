@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { GameProps } from '@/pages/RoomPage';
 
 type DBState = {
@@ -28,6 +28,7 @@ function boxComplete(h: number[][], v: number[][], r: number, c: number): boolea
 
 export default function DotsAndBoxes({ state, commitState, players, meId, room, onMatchEnd }: GameProps) {
   const s: DBState = state.db ?? initialState();
+  const [error, setError] = useState('');
   const seat = players.findIndex((p) => p.player_id === meId);
   const ended = s.boxes.flat().every((b) => b !== 0);
   const scores = useMemo(() => {
@@ -43,7 +44,8 @@ export default function DotsAndBoxes({ state, commitState, players, meId, room, 
 
   const drawLine = async (kind: 'h' | 'v', r: number, c: number) => {
     if (!myTurn) return;
-    await commitState((prev) => {
+    setError('');
+    const res = await commitState((prev) => {
       const st: DBState = prev.db ?? initialState();
       if (st.turn !== seat) return prev;
       const h = st.h.map((x) => [...x]);
@@ -72,6 +74,7 @@ export default function DotsAndBoxes({ state, commitState, players, meId, room, 
       const nextTurn = completed > 0 && !full ? seat : (seat === 0 ? 1 : 0);
       return { ...prev, db: { ...st, h, v, boxes, turn: nextTurn as 0 | 1 } };
     });
+    if (!res.ok) setError(res.error ?? 'Move rejected, try again.');
   };
 
   if (ended && room.status === 'playing') {
@@ -109,6 +112,7 @@ export default function DotsAndBoxes({ state, commitState, players, meId, room, 
           ? scores[0] === scores[1] ? "It's a tie!" : `${players[scores[0] > scores[1] ? 0 : 1]?.nickname} wins!`
           : myTurn ? 'Your turn — draw a line' : "Opponent's turn"}
       </p>
+      {error && <p className="text-sm text-rose-300">{error}</p>}
 
       {/* Board: rows of dots and lines */}
       <div className="rounded-xl bg-white/5 p-4">

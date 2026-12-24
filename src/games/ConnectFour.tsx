@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { GameProps } from '@/pages/RoomPage';
 
 type CFState = {
@@ -41,12 +42,14 @@ function findWinningLine(board: number[][], player: number): number[] | null {
 
 export default function ConnectFour({ state, commitState, players, meId, room, onMatchEnd }: GameProps) {
   const s: CFState = state.cf ?? initialState();
+  const [error, setError] = useState('');
   const seat = players.findIndex((p) => p.player_id === meId);
   const myTurn = seat === s.turn && s.winner === null && room.status === 'playing';
 
   const drop = async (col: number) => {
     if (!myTurn) return;
-    await commitState((prev) => {
+    setError('');
+    const res = await commitState((prev) => {
       const st: CFState = prev.cf ?? initialState();
       if (st.winner !== null || st.turn !== seat) return prev;
       // find lowest empty row in the column
@@ -74,6 +77,7 @@ export default function ConnectFour({ state, commitState, players, meId, room, o
       }
       return { ...prev, cf: { ...st, board, turn: (seat === 0 ? 1 : 0) as 0 | 1, winner, score } };
     });
+    if (!res.ok) setError(res.error ?? 'Move rejected, try again.');
   };
 
   const ended = s.winner !== null;
@@ -108,6 +112,7 @@ export default function ConnectFour({ state, commitState, players, meId, room, o
           ? s.winner === -1 ? "It's a draw!" : `${players[s.winner!]?.nickname} wins!`
           : myTurn ? 'Your turn — pick a column' : "Opponent's turn"}
       </p>
+      {error && <p className="text-sm text-rose-300">{error}</p>}
 
       <div className="overflow-x-auto rounded-2xl bg-blue-600/20 p-3 ring-1 ring-blue-400/30">
         <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>

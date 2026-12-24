@@ -221,6 +221,11 @@ export default function RoomPage() {
         )}
       </div>
 
+      <div className="card mb-6 p-4 sm:p-5">
+        <h2 className="font-semibold text-slate-100">How to play {game.name}</h2>
+        <p className="mt-1 text-sm leading-relaxed text-slate-300">{game.howToPlay}</p>
+      </div>
+
       {players.length < 2 ? (
         <div className="card flex flex-col items-center gap-4 p-12 text-center">
           <GameMascot gameId={game.id} className="h-24 w-24" />

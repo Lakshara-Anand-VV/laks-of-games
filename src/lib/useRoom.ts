@@ -62,8 +62,33 @@ export function useRoom(roomId: string) {
       const current = roomRef.current;
       if (!current) return { ok: false, error: 'Room not loaded yet.' };
       const nextState = transform(current.state ?? {});
+      if (nextState === current.state) return { ok: true };
+
+      const optimisticRoom = {
+        ...current,
+        state: nextState,
+        version: current.version + 1,
+      };
+      roomRef.current = optimisticRoom;
+      setRoom(optimisticRoom);
+
       const res = await updateRoomState(roomId, nextState, current.version);
-      if (!res.ok) return { ok: false, error: 'Someone moved first — try again.' };
+      if (!res.ok) {
+        const latest = roomRef.current;
+        if (res.room && (!latest || latest.version <= res.room.version)) {
+          roomRef.current = res.room;
+          setRoom(res.room);
+        } else if (latest === optimisticRoom) {
+          roomRef.current = current;
+          setRoom(current);
+        }
+        return { ok: false, error: 'Someone moved first — try again.' };
+      }
+
+      if (res.room && roomRef.current === optimisticRoom) {
+        roomRef.current = res.room;
+        setRoom(res.room);
+      }
       return { ok: true };
     },
     [roomId]

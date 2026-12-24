@@ -93,6 +93,11 @@ export default function PlayPage() {
         </div>
 
         <div className="p-6">
+          <div className="mb-5 rounded-xl border border-slate-700 bg-slate-800/70 p-4">
+            <h2 className="font-semibold text-slate-100">How to play</h2>
+            <p className="mt-1 text-sm leading-relaxed text-slate-300">{game.howToPlay}</p>
+          </div>
+
           {mode === 'menu' && (
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2 text-sm text-slate-400">
