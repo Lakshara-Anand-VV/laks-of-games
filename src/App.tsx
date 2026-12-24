@@ -6,6 +6,7 @@ import PlayPage from '@/pages/PlayPage';
 import RoomPage from '@/pages/RoomPage';
 import ProfilePage from '@/pages/ProfilePage';
 import LeaderboardPage from '@/pages/LeaderboardPage';
+import DeveloperPage from '@/pages/DeveloperPage';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/room/:code" element={<RoomPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/developer" element={<DeveloperPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

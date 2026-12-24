@@ -92,6 +92,7 @@ export default function Layout() {
             <Link to="/games" className="hover:text-slate-200">Games</Link>
             <Link to="/leaderboard" className="hover:text-slate-200">Leaderboard</Link>
             <Link to="/profile" className="hover:text-slate-200">Profile</Link>
+            <Link to="/developer" className="hover:text-slate-200">Developer</Link>
           </div>
         </div>
       </footer>
