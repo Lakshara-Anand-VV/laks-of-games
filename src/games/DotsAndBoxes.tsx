@@ -2,12 +2,11 @@ import { useMemo, useState } from 'react';
 import type { GameProps } from '@/pages/RoomPage';
 
 type DBState = {
-  // 5x5 dots grid → 5 rows of horizontal lines + 5 rows with 4 vertical lines each
   h: number[][]; // h[row][col] line above row `row`, cols 0..3; 0 none, 1/2 owner seat+1
-  v: number[][]; // v[row][col] line left of col in row; rows 0..4, cols 0..3
+  v: number[][]; // v[row][col] line left of col in row; rows 0..3, cols 0..4
   boxes: number[][]; // 4x4 box owners: 0 none, 1/2 seat+1
   turn: 0 | 1;
-  winner: number | null; // null ongoing, -1 draw (never in this game), 0/1 seat
+  winner: number | null; // null ongoing, -1 draw, 0/1 seat
 };
 
 const DOTS = 5; // 5x5 dots → 4x4 boxes
@@ -15,10 +14,23 @@ const DOTS = 5; // 5x5 dots → 4x4 boxes
 function initialState(): DBState {
   return {
     h: Array.from({ length: DOTS }, () => Array(DOTS - 1).fill(0)),
-    v: Array.from({ length: DOTS }, () => Array(DOTS - 1).fill(0)),
+    v: Array.from({ length: DOTS - 1 }, () => Array(DOTS).fill(0)),
     boxes: Array.from({ length: DOTS - 1 }, () => Array(DOTS - 1).fill(0)),
     turn: 0,
     winner: null,
+  };
+}
+
+function normalizeState(state?: Partial<DBState>): DBState {
+  const initial = initialState();
+  return {
+    ...initial,
+    ...state,
+    h: state?.h ?? initial.h,
+    v: Array.from({ length: DOTS - 1 }, (_, r) =>
+      Array.from({ length: DOTS }, (_, c) => state?.v?.[r]?.[c] ?? 0)
+    ),
+    boxes: state?.boxes ?? initial.boxes,
   };
 }
 
@@ -27,7 +39,7 @@ function boxComplete(h: number[][], v: number[][], r: number, c: number): boolea
 }
 
 export default function DotsAndBoxes({ state, commitState, players, meId, room, onMatchEnd }: GameProps) {
-  const s: DBState = state.db ?? initialState();
+  const s = normalizeState(state.db);
   const [error, setError] = useState('');
   const seat = players.findIndex((p) => p.player_id === meId);
   const ended = s.boxes.flat().every((b) => b !== 0);
@@ -46,7 +58,7 @@ export default function DotsAndBoxes({ state, commitState, players, meId, room, 
     if (!myTurn) return;
     setError('');
     const res = await commitState((prev) => {
-      const st: DBState = prev.db ?? initialState();
+      const st = normalizeState(prev.db);
       if (st.turn !== seat) return prev;
       const h = st.h.map((x) => [...x]);
       const v = st.v.map((x) => [...x]);
@@ -138,17 +150,19 @@ export default function DotsAndBoxes({ state, commitState, players, meId, room, 
               {r < DOTS - 1 && (
                 <div className="flex">
                   {Array.from({ length: DOTS }, (_, c) => (
-                    <div key={`v-${r}-${c}`} className="flex flex-col items-center">
+                    <div key={`v-${r}-${c}`} className="flex items-center">
                       <button
                         onClick={() => drawLine('v', r, c)}
                         disabled={!myTurn || s.v[r][c] !== 0}
-                        className={`h-10 w-3 transition ${lineCls(s.v[r][c])} ${myTurn && s.v[r][c] === 0 ? 'cursor-pointer' : ''}`}
+                        className={`h-10 w-3 shrink-0 transition ${lineCls(s.v[r][c])} ${myTurn && s.v[r][c] === 0 ? 'cursor-pointer' : ''}`}
                       />
                       {c < DOTS - 1 && (
-                        <div className="flex h-0 w-0 items-center justify-center">
-                          <span className={`-mt-7 text-lg font-black ${s.boxes[r][c] === 1 ? 'text-sky-800' : s.boxes[r][c] === 2 ? 'text-fuchsia-800' : 'text-transparent'}`}>
-                            {s.boxes[r][c] === 1 ? 'A' : 'B'}
-                          </span>
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center">
+                          {s.boxes[r][c] !== 0 && (
+                            <span className={`text-lg font-black ${s.boxes[r][c] === 1 ? 'text-sky-300' : 'text-fuchsia-300'}`}>
+                              {s.boxes[r][c] === 1 ? 'A' : 'B'}
+                            </span>
+                          )}
                         </div>
                       )}
                     </div>
