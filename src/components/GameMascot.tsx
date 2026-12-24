@@ -183,6 +183,19 @@ function DotsAndBoxes() {
   );
 }
 
+function QuickGame() {
+  return (
+    <>
+      <rect x="24" y="22" width="54" height="68" rx="9" fill={ivory} stroke={ink} strokeWidth="4" transform="rotate(-10 24 22)" />
+      <rect x="51" y="18" width="54" height="68" rx="9" fill={lavender} stroke={ink} strokeWidth="4" transform="rotate(9 51 18)" />
+      <path d="m40 46 6 6-6 6-6-6zm43-8 6 6-6 6-6-6z" fill={gold} stroke={ink} strokeWidth="2.5" />
+      <circle cx="61" cy="72" r="13" fill={coral} stroke={ink} strokeWidth="3" />
+      <path d="M55 72q6 7 12 0" fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="108" cy="88" r="5" fill={mint} stroke={ink} strokeWidth="2" />
+    </>
+  );
+}
+
 const DRAWINGS: Record<GameId, () => JSX.Element> = {
   'tic-tac-toe': TicTacToe,
   'rock-paper-scissors': RockPaperScissors,
@@ -194,6 +207,16 @@ const DRAWINGS: Record<GameId, () => JSX.Element> = {
   'memory-match': MemoryMatch,
   gomoku: Gomoku,
   'dots-and-boxes': DotsAndBoxes,
+  nim: QuickGame,
+  'word-scramble': QuickGame,
+  'number-guess': QuickGame,
+  'quick-math': QuickGame,
+  'mini-trivia': QuickGame,
+  'high-card': QuickGame,
+  'coin-flip': QuickGame,
+  'reaction-race': QuickGame,
+  'simon-memory': QuickGame,
+  'color-tap': QuickGame,
 };
 
 const LABELS: Record<GameId, string> = {
@@ -207,6 +230,16 @@ const LABELS: Record<GameId, string> = {
   'memory-match': 'Memory Match character cards',
   gomoku: 'Gomoku stone mascot',
   'dots-and-boxes': 'Dots and Boxes mascot',
+  nim: 'Nim stone challenge',
+  'word-scramble': 'Word Scramble card game',
+  'number-guess': 'Number Guess game',
+  'quick-math': 'Quick Math game',
+  'mini-trivia': 'Mini Trivia game',
+  'high-card': 'High Card game',
+  'coin-flip': 'Coin Flip Duel game',
+  'reaction-race': 'Reaction Race game',
+  'simon-memory': 'Simon Memory game',
+  'color-tap': 'Color Tap game',
 };
 
 export default function GameMascot({ gameId, className = 'h-28 w-28' }: { gameId: GameId; className?: string }) {

@@ -17,6 +17,8 @@ import Battleship from '@/games/Battleship';
 import MemoryMatch from '@/games/MemoryMatch';
 import Gomoku from '@/games/Gomoku';
 import DotsAndBoxes from '@/games/DotsAndBoxes';
+import { Nim, NumberGuess, QuickMath, MiniTrivia, WordScramble } from '@/games/QuickGames';
+import { CoinFlip, ColorTap, HighCard, ReactionRace, SimonMemory } from '@/games/PartyMiniGames';
 
 export type GameProps = {
   /** Shared mutable match state stored in rooms.state */
@@ -153,6 +155,16 @@ export default function RoomPage() {
       case 'memory-match': return <MemoryMatch {...props} />;
       case 'gomoku': return <Gomoku {...props} />;
       case 'dots-and-boxes': return <DotsAndBoxes {...props} />;
+      case 'nim': return <Nim {...props} />;
+      case 'word-scramble': return <WordScramble {...props} />;
+      case 'number-guess': return <NumberGuess {...props} />;
+      case 'quick-math': return <QuickMath {...props} />;
+      case 'mini-trivia': return <MiniTrivia {...props} />;
+      case 'high-card': return <HighCard {...props} />;
+      case 'coin-flip': return <CoinFlip {...props} />;
+      case 'reaction-race': return <ReactionRace {...props} />;
+      case 'simon-memory': return <SimonMemory {...props} />;
+      case 'color-tap': return <ColorTap {...props} />;
       default: return <p>Unknown game.</p>;
     }
   }
