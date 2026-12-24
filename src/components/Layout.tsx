@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Gamepad2, Trophy, LogIn, LogOut, LayoutGrid } from 'lucide-react';
+import { Trophy, LogIn, LogOut, LayoutGrid } from 'lucide-react';
 import { getNickname, loadProfile, levelFromXp, type Profile } from '@/lib/identity';
 import NamePrompt from '@/components/NamePrompt';
 
@@ -33,9 +33,7 @@ export default function Layout() {
       <header className="sticky top-0 z-40 border-b border-slate-700 bg-slate-950">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link to="/" aria-label="Lakhs of Games home" className="flex shrink-0 items-center gap-2 text-lg font-black tracking-tight">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-950">
-              <Gamepad2 className="h-5 w-5" />
-            </span>
+            <img src="/laks-of-games-emblem.png" alt="" className="h-10 w-10 shrink-0 object-contain" />
             <span className="hidden sm:inline">
             Lakhs <span className="text-sky-400">of Games</span>
             </span>
@@ -86,7 +84,7 @@ export default function Layout() {
       <footer className="border-t border-slate-700 bg-slate-900">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-slate-400 sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
-            <Gamepad2 className="h-4 w-4 text-sky-600" />
+            <img src="/laks-of-games-emblem.png" alt="" className="h-6 w-6 shrink-0 object-contain" />
             <span className="font-semibold text-slate-200">Lakhs of Games</span>
             <span>— Good games, great company.</span>
           </div>
