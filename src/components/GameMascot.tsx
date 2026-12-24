@@ -183,15 +183,134 @@ function DotsAndBoxes() {
   );
 }
 
-function QuickGame() {
+function NimIcon() {
   return (
     <>
-      <rect x="24" y="22" width="54" height="68" rx="9" fill={ivory} stroke={ink} strokeWidth="4" transform="rotate(-10 24 22)" />
-      <rect x="51" y="18" width="54" height="68" rx="9" fill={lavender} stroke={ink} strokeWidth="4" transform="rotate(9 51 18)" />
-      <path d="m40 46 6 6-6 6-6-6zm43-8 6 6-6 6-6-6z" fill={gold} stroke={ink} strokeWidth="2.5" />
-      <circle cx="61" cy="72" r="13" fill={coral} stroke={ink} strokeWidth="3" />
-      <path d="M55 72q6 7 12 0" fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="108" cy="88" r="5" fill={mint} stroke={ink} strokeWidth="2" />
+      <path d="M19 91h90" stroke={ink} strokeWidth="5" strokeLinecap="round" />
+      {[{ x: 40, y: 72, color: coral }, { x: 64, y: 72, color: gold }, { x: 88, y: 72, color: mint }, { x: 52, y: 48, color: lavender }, { x: 76, y: 48, color: coral }, { x: 64, y: 24, color: gold }].map(({ x, y, color }) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="12" fill={color} stroke={ink} strokeWidth="3" />
+      ))}
+      <path d="M58 25q6-6 12 0" fill="none" stroke={ink} strokeWidth="2" strokeLinecap="round" />
+    </>
+  );
+}
+
+function WordScrambleIcon() {
+  return (
+    <>
+      <rect x="17" y="29" width="38" height="47" rx="7" fill={ivory} stroke={ink} strokeWidth="3.5" transform="rotate(-9 17 29)" />
+      <rect x="46" y="21" width="38" height="47" rx="7" fill={mint} stroke={ink} strokeWidth="3.5" transform="rotate(5 46 21)" />
+      <rect x="75" y="34" width="38" height="47" rx="7" fill={lavender} stroke={ink} strokeWidth="3.5" transform="rotate(11 75 34)" />
+      <text x="36" y="62" fill={coral} fontSize="24" fontWeight="900" textAnchor="middle">W</text>
+      <text x="65" y="55" fill={ink} fontSize="24" fontWeight="900" textAnchor="middle">O</text>
+      <text x="94" y="67" fill={gold} fontSize="24" fontWeight="900" textAnchor="middle">R</text>
+      <path d="m18 94 10-8m0 8-10-8m79 5 5-5 5 5" fill="none" stroke={mint} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
+
+function NumberGuessIcon() {
+  return (
+    <>
+      <circle cx="53" cy="50" r="34" fill={ivory} stroke={ink} strokeWidth="4" />
+      <circle cx="53" cy="50" r="25" fill={mint} stroke={ink} strokeWidth="2" />
+      <text x="53" y="62" fill={ink} fontSize="38" fontWeight="900" textAnchor="middle">?</text>
+      <path d="m78 75 26 23" stroke={ink} strokeWidth="10" strokeLinecap="round" />
+      <path d="m86 18 4-9 4 9 9 4-9 4-4 9-4-9-9-4z" fill={gold} stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
+      <text x="54" y="106" fill={coral} fontSize="12" fontWeight="800" textAnchor="middle">1—20</text>
+    </>
+  );
+}
+
+function QuickMathIcon() {
+  return (
+    <>
+      <rect x="20" y="14" width="88" height="88" rx="15" fill={lavender} stroke={ink} strokeWidth="4" />
+      <path d="M39 39h28M53 25v28" stroke={ivory} strokeWidth="7" strokeLinecap="round" />
+      <path d="M79 33h15m-15 12h15" stroke={coral} strokeWidth="6" strokeLinecap="round" />
+      <text x="64" y="83" fill={ink} fontSize="30" fontWeight="900" textAnchor="middle">6×7</text>
+      <circle cx="94" cy="83" r="7" fill={gold} stroke={ink} strokeWidth="2" />
+    </>
+  );
+}
+
+function MiniTriviaIcon() {
+  return (
+    <>
+      <path d="M23 22h82v57H66L43 97V79H23z" fill={mint} stroke={ink} strokeWidth="4" strokeLinejoin="round" />
+      <text x="64" y="66" fill={ink} fontSize="49" fontWeight="900" textAnchor="middle">?</text>
+      <circle cx="31" cy="101" r="5" fill={coral} />
+      <circle cx="99" cy="17" r="7" fill={gold} stroke={ink} strokeWidth="2" />
+      <path d="m25 12 3 5 6 1-5 3-1 6-3-5-5-1 4-3z" fill={lavender} />
+    </>
+  );
+}
+
+function HighCardIcon() {
+  return (
+    <>
+      <g transform="rotate(-12 45 55)">
+        <rect x="19" y="18" width="54" height="76" rx="8" fill={ivory} stroke={ink} strokeWidth="4" />
+        <text x="29" y="47" fill={coral} fontSize="24" fontWeight="900">A</text>
+        <path d="M46 43c-12 10-11 19 0 28 11-9 12-18 0-28z" fill={coral} stroke={ink} strokeWidth="2" />
+      </g>
+      <g transform="rotate(12 84 53)">
+        <rect x="56" y="15" width="54" height="76" rx="8" fill={gold} stroke={ink} strokeWidth="4" />
+        <text x="65" y="45" fill={ink} fontSize="24" fontWeight="900">K</text>
+        <path d="M83 44 72 59h8l-2 13 15-19h-9z" fill={ivory} stroke={ink} strokeWidth="2" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+}
+
+function CoinFlipIcon() {
+  return (
+    <>
+      <circle cx="64" cy="57" r="43" fill={gold} stroke={ink} strokeWidth="5" />
+      <circle cx="64" cy="57" r="33" fill="none" stroke={ivory} strokeWidth="4" />
+      <text x="64" y="70" fill={ink} fontSize="38" fontWeight="900" textAnchor="middle">H</text>
+      <path d="M18 89q16 14 31 13m61-69q-9-13-22-17" fill="none" stroke={mint} strokeWidth="5" strokeLinecap="round" />
+      <path d="m29 96 8-1-4-7m63-73-8 2 5 6" fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
+
+function ReactionRaceIcon() {
+  return (
+    <>
+      <circle cx="61" cy="60" r="34" fill={ivory} stroke={ink} strokeWidth="5" />
+      <path d="M52 17h18m-9 0v9m25 4 7-8" stroke={ink} strokeWidth="5" strokeLinecap="round" />
+      <path d="m66 34-20 31h16l-7 21 28-37H67z" fill={gold} stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M19 43H7m16 18H4m18 18H9" stroke={coral} strokeWidth="5" strokeLinecap="round" />
+      <circle cx="102" cy="91" r="8" fill={mint} stroke={ink} strokeWidth="3" />
+    </>
+  );
+}
+
+function SimonMemoryIcon() {
+  return (
+    <>
+      <rect x="20" y="13" width="88" height="88" rx="22" fill={ink} stroke={ink} strokeWidth="4" />
+      <path d="M31 27a12 12 0 0 1 12-12h19v37H31zm37-12h18a12 12 0 0 1 12 12v25H68z" fill={coral} stroke={ivory} strokeWidth="3" />
+      <path d="M31 60h31v36H43a12 12 0 0 1-12-12zm37 0h30v24a12 12 0 0 1-12 12H68z" fill={mint} stroke={ivory} strokeWidth="3" />
+      <circle cx="47" cy="37" r="4" fill={ivory} />
+      <circle cx="83" cy="37" r="4" fill={gold} />
+      <circle cx="47" cy="77" r="4" fill={lavender} />
+      <circle cx="83" cy="77" r="4" fill={coral} />
+    </>
+  );
+}
+
+function ColorTapIcon() {
+  return (
+    <>
+      <circle cx="58" cy="56" r="39" fill={ivory} stroke={ink} strokeWidth="4" />
+      <circle cx="58" cy="56" r="28" fill={coral} />
+      <circle cx="58" cy="56" r="17" fill={gold} />
+      <circle cx="58" cy="56" r="7" fill={mint} stroke={ink} strokeWidth="2" />
+      <path d="m75 72 14-14q4-4 8 0l13 15q3 4-1 7l-7 5-3 10q-2 5-7 3l-11-5-10-13q-4-5 0-8z" fill={lavender} stroke={ink} strokeWidth="4" strokeLinejoin="round" />
+      <path d="m86 64 12 13" stroke={ink} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="104" cy="24" r="6" fill="#72B7F3" />
     </>
   );
 }
@@ -207,16 +326,16 @@ const DRAWINGS: Record<GameId, () => JSX.Element> = {
   'memory-match': MemoryMatch,
   gomoku: Gomoku,
   'dots-and-boxes': DotsAndBoxes,
-  nim: QuickGame,
-  'word-scramble': QuickGame,
-  'number-guess': QuickGame,
-  'quick-math': QuickGame,
-  'mini-trivia': QuickGame,
-  'high-card': QuickGame,
-  'coin-flip': QuickGame,
-  'reaction-race': QuickGame,
-  'simon-memory': QuickGame,
-  'color-tap': QuickGame,
+  nim: NimIcon,
+  'word-scramble': WordScrambleIcon,
+  'number-guess': NumberGuessIcon,
+  'quick-math': QuickMathIcon,
+  'mini-trivia': MiniTriviaIcon,
+  'high-card': HighCardIcon,
+  'coin-flip': CoinFlipIcon,
+  'reaction-race': ReactionRaceIcon,
+  'simon-memory': SimonMemoryIcon,
+  'color-tap': ColorTapIcon,
 };
 
 const LABELS: Record<GameId, string> = {
